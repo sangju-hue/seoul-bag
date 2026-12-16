@@ -802,6 +802,23 @@
       if (id) openCard(id);
     });
 
+    /* Licence unlocking appears only when this copy can check a key at all. */
+    var canUnlock = !!(String(m.verifyEndpoint || "").trim() || String(m.demoKey || "").trim());
+    var keyEntries = ["open-key", "unlockbar-key"];
+    for (var ke = 0; ke < keyEntries.length; ke += 1) {
+      var keyBtn = el(keyEntries[ke]);
+      if (keyBtn) {
+        keyBtn.hidden = !canUnlock;
+        if (!canUnlock) keyBtn.style.display = "none";
+      }
+    }
+    var unlockP = el("unlockbar-p");
+    if (unlockP) {
+      unlockP.textContent = canUnlock
+        ? "Buy it on Gumroad, then unlock this planner with the licence key on your receipt — or try the whole thing now with the preview key."
+        : "Buy the kit on Gumroad for the 27-page PDF, the three counter cards, every route and every item in this list.";
+    }
+
     on(el("open-key"), "click", function () { keyMsg(""); openModal("key-modal"); });
     on(el("unlockbar-key"), "click", function () { keyMsg(""); openModal("key-modal"); });
     on(el("key-form"), "submit", verifyKey);
